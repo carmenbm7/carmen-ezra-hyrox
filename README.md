@@ -1,28 +1,22 @@
-# Carmen & Ezra · HYROX Journey (v3)
+# Carmen & Ezra · HYROX Journey (v4)
 
-GitHub Pages-ready mobile web app (PWA). The default tracker has **no imported personal data**.
+### What changed
 
-## Included functionality
+- **Individual set logging:** every set has its own checkbox, weight, repetitions, distance, time and RPE. Use **+ Add set** inside any exercise to clone an editable unchecked set.
+- **Add exercise/activity:** type a new name (or an existing name) to add a normal exercise card / new set. All sets are ticked before being saved; unchecked sets are never saved.
+- **CSV classification preview:** when selecting workout history, review inferred categories by workout title, change any classification manually, then tap **Import reviewed workouts**. Existing data imports are deduplicated.
+- **Coach:** searchable technique hints for common gym/HYROX exercises with illustrative vector pose sketches. These are general sketches, not precise physical coaching.
 
-- **Dashboard:** Current week's legs, upper body and HYROX checkmarks; weekly cardio km/minutes; workout counts for a selectable month (including other/full-body); running summary; strength progression chart.
-- **Workout schedule:** Configure the Monday that starts Week 1, browse all 12 weeks, see beginner running progression, and see increasing weight/rep targets for Carmen and Ezra separately. Weeks 4/8/12 are lighter.
-- **Workout logbook:** Open a scheduled workout or load a template, tick only exercises actually completed, edit sets/reps/kg/km/minutes, optionally add uneven/custom sets, save; dashboard and schedule update automatically.
-- **Body metrics:** Log and chart weight, body fat and waist measurements for each person.
-- **Import & backup:** Import the original workout CSV structure, import a simple weight CSV / try Samsung weight export, export workout CSV and all records as JSON, restore or merge backups. Optional fictional demo records can be added and removed.
+### Upload to GitHub Pages
 
-## How to publish on GitHub Pages
+1. Export a JSON backup from the current tracker before updating the site.
+2. In your `carmen-ezra-hyrox` repository, upload/replace all files **inside this folder** (do not upload the folder or ZIP as-is). Keep `index.html`, `sw.js`, `manifest.webmanifest`, `.nojekyll` and the `icons` directory at repository root.
+3. Commit changes. If GitHub Pages was already enabled, the existing website link updates automatically. Refresh the installed app / browser to load the new version.
 
-1. Create a GitHub repository, for example `carmen-ezra-hyrox`.
-2. Add **all** the files from this folder to the repository root (`index.html`, `manifest.webmanifest`, `sw.js`, `.nojekyll`, and `icons/`).
-3. GitHub repository → **Settings → Pages → Build and deployment → Deploy from a branch**. Choose branch `main`, folder `/ (root)`, then **Save**.
-4. Open `https://YOUR-USERNAME.github.io/carmen-ezra-hyrox/` on your phone. On Chrome/Samsung Internet, use **Add to Home screen** or **Install app** if offered.
+### Storage & privacy
 
-## Important storage limitation
+The app still uses localStorage (key `tandem-training-v1`), compatible with your current v3 records. Do not upload personal workout CSVs, Samsung exports, JSON backups or body measurements to this **public** GitHub repository. Hosting on GitHub Pages does not synchronize data between phones.
 
-Data is stored **locally in each browser** using localStorage. Hosting on GitHub Pages does not synchronize workout data between Carmen's and Ezra's phones, and the published code is publicly accessible. Do NOT upload workout CSVs, Samsung exports, JSON backups or body measurements to the public repository. Transfer data manually using backup export/merge until a secure shared backend is built.
+### CSV categories
 
-Your existing tracker data stored under key `tandem-training-v1` remains compatible when you publish this update to the **same site URL and browser**. Export a JSON backup before changing hosting or clearing browser data.
-
-## Notes on training targets
-
-Weights and reps are suggestions, not automatically adjusted based on performance. They use your original exercise vocabulary and approximate starting loads; Ezra's numbers are estimates. Check technique and recovery before progressing. HYROX team stations show team totals; suggested 50/50 individual contributions are generated for logbook, with actual contributions editable.
+When importing, the app infers workout type from `title` first (e.g. Upper Body -> Upper; Leg day -> Legs; Full body/mixed -> Other). If titles are unclear, it considers exercise names. Review the categories in the preview and change any before confirming. The saved classification is used for dashboard weekly/monthly counts, and new exported workout CSVs include the `workout_kind` column.
