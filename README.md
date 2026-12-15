@@ -1,39 +1,21 @@
-# Carmen & Ezra | HYROX Journey — v11
+# Carmen & Ezra | HYROX Journey — v13 (collapsible exercise log)
 
-Publish these extracted files at the **root** of your existing GitHub Pages repository `carmen-ezra-hyrox`. Do not upload the ZIP itself.
+Version 13 preserves the forest/sage colour palette from Version 12 and makes the workout logbook much easier to navigate on a phone.
 
 ## What's new
 
-- **Training calendar**: reschedule the three workouts to different days within the same plan week. Changes are shared within the current browser profile and preserved in JSON backup files. Strength and running progression are still based on logged results, not dates alone.
-- **Adaptive running stages**: Carmen and Ezra each get personal run/walk stages. A stage advances only after both an upper-day run and lower-day run in a training week have sufficiently long logged durations and are marked **comfortable**. Flexible sessions and weeks never advance the stage.
-- **Training insights**: load trends, running-distance trends, weekly consistency, and per-person personal records. These are descriptive statistics over completed sets, not predictions.
-- **Workout logbook**: optional easy-running feedback, draft autosave, previous performance, set checklists, automatic record notifications, optional rest timer (already available in v10).
-- **Weekly check-in**: current and prior week's sessions, running distance, mobility and next-week squat target.
-- **Mobility suggestions** based on next incomplete scheduled workout.
-- **All prior v10 features preserved**, including flexible workouts/weeks, CSV import, Body Metrics, Coach, and your v7 thruster illustration.
+- **Exercises start minimized** after loading a workout template: only the exercise name, the next set's planned weight/reps or distance/time, and a live `completed / total` count are displayed.
+- **Tap any exercise** to expand the individual editable sets. Tap it again to minimize it.
+- **Expand all** / **Minimize all** buttons allow quick navigation through long sessions.
+- Set weights, reps, times, effort, checkboxes, **Add set**, **Form tips**, and **Remove** still work exactly as before.
+- Completing a set updates the exercise's completion indicator even after you minimize the card.
+- Adding a new exercise (or another set to an existing one) automatically expands that exercise so you can edit it.
+- Collapsing cards changes only the display, never the saved workout data or progression recommendations. Auto-saved draft data remains compatible with Version 12.
 
-## Important constraints
+## Updating GitHub Pages
 
-- Data remains in your device's localStorage. Publishing on GitHub Pages **does not sync data** across phones or provide user accounts.
-- A secure shared database and login (e.g. Supabase with RLS) still require creating an external project, access rules, and user accounts. No health data or credentials should be committed to a public repository.
-- Body metrics are not protected by a login on a shared device; the profile switch is only a display filter.
-- Before each update, **export a JSON backup** from Import & backup.
-- The version change updates the offline cache name so the new app shell is downloaded after refreshing.
-- Running stages are conservative: set a stage by finishing both weekly run/walk finishers and selecting `Comfortable` in the workout logbook. Existing CSV running logs without feedback do not automatically advance stages.
-- Exercise diagrams are unchanged. Only the original thruster illustration is provided in the Coach.
-- Plan week scheduling stays within Monday–Sunday to avoid miscounting completed strength sessions.
+1. Export a JSON backup from **Import & backup** first if you have recorded workouts.
+2. Extract this ZIP and upload the **contents** to your existing `carmen-ezra-hyrox` repository root. Replace the old files (especially `index.html` and `sw.js`).
+3. Commit changes. Your existing GitHub Pages URL remains the same. An installed app may require reopening because of its offline cache.
 
-## GitHub Pages
-
-1. Extract the archive.
-2. Upload **all extracted contents** into the root of your existing public GitHub repository, replacing same-name files (e.g. `index.html`, `sw.js`). Preserve the `icons` and `assets` folders.
-3. Commit, then check `Settings → Pages` for publishing status.
-4. Open your existing Pages URL on your phone. If the previous version is cached, refresh/reopen. Do not clear site data unless you have a verified backup.
-
-## Files
-
-- `index.html`: complete self-contained interface and embedded thruster figure.
-- `sw.js`: offline shell caching; version 11.
-- `manifest.webmanifest`, `icons/`: installable web-app assets.
-- `assets/`: existing thruster illustration files maintained for compatibility.
-- `.nojekyll`: GitHub Pages configuration.
+**Important:** Workout and body-metric records are still stored locally in each browser; GitHub Pages does not sync them between phones. Don't add personal workout CSVs, Samsung Health exports, private measurements or keys to the public repository.
