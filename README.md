@@ -1,4 +1,4 @@
-# Carmen & Ezra | HYROX Journey - v8
+# Carmen & Ezra | HYROX Journey - v10
 
 ## New: Mobility tab
 
@@ -11,7 +11,7 @@
 
 ## Publishing
 
-Upload all files from this archive into the **root** of your existing `carmen-ezra-hyrox` repository, replacing files with matching names. Keep `index.html`, `sw.js`, `manifest.webmanifest`, `.nojekyll`, and the `icons` directory. This is v8 of your existing project, not a new repository.
+Upload all files from this archive into the **root** of your existing `carmen-ezra-hyrox` repository, replacing files with matching names. Keep `index.html`, `sw.js`, `manifest.webmanifest`, `.nojekyll`, and the `icons` directory. This is v10 of your existing project, not a new repository.
 
 **Before updating:** export a JSON backup from the app. Published static files do not contain or sync your personal data; workouts and measurements remain in each browser.
 
@@ -59,3 +59,14 @@ Do **not** upload your workout CSV, Samsung Health export, local-storage backup 
 
 ## If the old page persists
 After committing new files, reopen your GitHub Pages link and refresh (or close and reopen the installed app). On some phones, the installed PWA may need its site data/cache refreshed; first export a JSON backup because clearing site data can erase locally stored workouts.
+\n\n## Version 9 — live strength recommendations and usability\n\n- **Dynamic** training targets by athlete, exercise and week. The website replays logged workouts from the chosen Week 1 start date, with per-person reps, weight and effort. Nothing increases without a successful completed session. After two misses it offers a small reset. Version 10 removes mandatory lighter weeks; see details below.\n- Logbook stores independently edited and ticked sets and now auto-saves a partially entered workout locally; previously entered data is preserved under the same `tandem-training-v1` key.\n- Last performance appears in each exercise card, alongside an optional 60/90/120-second rest timer.\n- Dashboard has this week's review and a personal records summary.\n- **Limitations:** Recommendations use simple, conservative rules, not a medical assessment or an AI coach. The programme is still 12 weeks; the beginner running targets and HYROX station load progression remain planned rather than self-adjusting. Auto-save and all workout data remain specific to the browser/device; GitHub Pages does not sync.\n- Back up your JSON before upgrading. No private health data is bundled with this release.\n
+
+## Version 10 - flexible weeks without mandatory deloads
+
+- Weeks 4, 8 and 12 are **no longer automatic recovery weeks**, across strength, running and HYROX planning. Running and HYROX targets are revised to continue the gradual build. All training targets remain optional and editable.
+- Under Schedule, select **Carmen - easier week** or **Ezra - easier week**, separately. The selected athlete gets strength guidance about 10% lighter and one fewer set. Every workout that week still counts in workout history, but that week's training results are excluded from future strength recommendations. The next normal week resumes from the last qualifying session.
+- In Logbook, mark an individual workout as **Flexible / low-energy session**; it will be recorded normally but not used to increase, hold or reduce the following strength goal. Use **Apply lighter strength options** if you want to reduce the still-unchecked strength sets.
+- Every completed set from a flexible session carries `exclude_from_progression=true`, preserved in JSON backup and workout CSV export/import. Flexible-week preferences are stored per athlete in the same local dataset and merged from JSON backup files.
+- Important: A flexible week (including previously saved sessions that fall within it) is ignored by the strength recommendation engine while the week remains marked flexible. Toggling it off permits any normal sessions in that week to count again, except sessions individually marked flexible.
+- No automatic adjustment is based on symptoms or injury. Persistent fatigue and pain warrant extra rest and appropriate professional advice.
+- Continue to export a JSON backup before updating the GitHub Pages files. No personal data is bundled with the website.
