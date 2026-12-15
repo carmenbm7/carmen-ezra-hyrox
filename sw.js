@@ -1,5 +1,5 @@
 // Tandem offline app shell. User data is stored only in this device's browser localStorage.
-const CACHE = 'tandem-hyrox-shell-v7';
+const CACHE = 'tandem-hyrox-shell-v8';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));

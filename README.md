@@ -1,3 +1,34 @@
+# Carmen & Ezra | HYROX Journey - v8
+
+## New: Mobility tab
+
+- 7 guided routines: leg-day warm-up, upper-body warm-up, HYROX warm-up, knee support, posture and upper back, flexibility and recovery, hip and ankle mobility.
+- 23 documented mobility exercises, with technique tips, starter doses and easier options. Search and filter by area (knees, posture, flexibility, hips, ankles, shoulders).
+- Tick exercises when completed, optionally customize a routine, and save actual minutes and notes separately for Carmen and Ezra.
+- Dashboard shows weekly and monthly mobility activity. Mobility is optional and is not counted toward the three core gym sessions.
+- Saved mobility sessions are included in JSON backup and merge, and can be deleted individually.
+- All older features retained, including the thruster image and movement coach.
+
+## Publishing
+
+Upload all files from this archive into the **root** of your existing `carmen-ezra-hyrox` repository, replacing files with matching names. Keep `index.html`, `sw.js`, `manifest.webmanifest`, `.nojekyll`, and the `icons` directory. This is v8 of your existing project, not a new repository.
+
+**Before updating:** export a JSON backup from the app. Published static files do not contain or sync your personal data; workouts and measurements remain in each browser.
+
+## Safety
+
+This is general educational exercise content, not individualized rehabilitation for knee problems. Stop painful movements. Seek professional assessment for ongoing knee pain, swelling, locking, instability or recent injury. Perform active movements before workouts, and use gentle stretches and slower holds in recovery routines.
+
+## Sources informing the written routines
+
+- American Academy of Orthopaedic Surgeons: https://orthoinfo.aaos.org/en/recovery/knee-conditioning-program/
+- NHS gentle flexibility: https://www.nhs.uk/live-well/exercise/flexibility-exercises/
+- American Heart Association: https://www.heart.org/en/healthy-living/exercise-and-physical-activity/staying-motivated/stretches-for-exercise-and-flexibility/
+
+## Privacy
+
+Do not commit Samsung Health CSVs, workout exports, backup JSON or other personal body metrics to GitHub. GitHub Pages serves a public website; data is kept in local browser storage until a secure shared backend is added.
+
 # Carmen & Ezra | HYROX Journey — v7
 
 A mobile-friendly workout tracker and movement-coaching library for two athletes.
